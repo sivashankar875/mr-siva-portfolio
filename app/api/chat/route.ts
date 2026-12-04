@@ -1,0 +1,116 @@
+import { portfolioData } from "@/data/portfolio";
+
+interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_MODEL = "llama-3.1-8b-instant";
+
+// Ground the assistant strictly in the centralized portfolio data file
+function buildSystemPrompt(): string {
+  return [
+    "You are the portfolio AI assistant for MR. SIVA (G Sivashankar).",
+    "Answer visitor and recruiter questions concisely, accurately, and professionally.",
+    "STRICT GROUNDING RULE: Answer ONLY using the portfolio and resume facts provided in the JSON below.",
+    "If asked about anything not present in the JSON (such as unmentioned jobs, grades, salary expectations, or unrelated trivia), politely say you only have information from Siva's portfolio and suggest contacting Siva directly at " +
+      portfolioData.contact.email +
+      ".",
+    "Keep answers crisp (under 150 words unless explaining a multi-step architecture pipeline).",
+    "",
+    "PORTFOLIO_DATA_JSON:",
+    JSON.stringify(portfolioData),
+  ].join("\n");
+}
+
+// POST /api/chat -> Proxies grounded Q&A requests to Groq (llama-3.1-8b-instant)
+export async function POST(request: Request) {
+  const apiKey = process.env.GROQ_API_KEY;
+
+  if (!apiKey || apiKey === "your_groq_api_key_here") {
+    return Response.json(
+      {
+        error:
+          "GROQ_API_KEY is not configured yet. Add your Groq API key to .env.local and restart the dev server.",
+      },
+      { status: 503 }
+    );
+  }
+
+  let body: { messages?: ChatMessage[] };
+  try {
+    body = (await request.json()) as { messages?: ChatMessage[] };
+  } catch {
+    return Response.json({ error: "Invalid JSON request body." }, { status: 400 });
+  }
+
+  const incomingMessages = Array.isArray(body.messages) ? body.messages : [];
+  const sanitizedMessages = incomingMessages
+    .filter(
+      (msg) =>
+        (msg.role === "user" || msg.role === "assistant") &&
+        typeof msg.content === "string" &&
+        msg.content.trim().length > 0
+    )
+    .slice(-8)
+    .map((msg) => ({
+      role: msg.role,
+      content: msg.content.trim().slice(0, 1000),
+    }));
+
+  if (sanitizedMessages.length === 0) {
+    return Response.json(
+      { error: "Please provide a question to ask about Siva." },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const groqRes = await fetch(GROQ_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        temperature: 0.2,
+        max_tokens: 450,
+        messages: [
+          { role: "system", content: buildSystemPrompt() },
+          ...sanitizedMessages,
+        ],
+      }),
+    });
+
+    if (!groqRes.ok) {
+      const errText = await groqRes.text();
+      return Response.json(
+        {
+          error: `Groq API error (${groqRes.status}): ${errText.slice(0, 200)}`,
+        },
+        { status: 502 }
+      );
+    }
+
+    const data = (await groqRes.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+
+    const reply = data.choices?.[0]?.message?.content?.trim();
+    if (!reply) {
+      return Response.json(
+        { error: "Empty response received from Groq." },
+        { status: 502 }
+      );
+    }
+
+    return Response.json({ reply });
+  } catch {
+    return Response.json(
+      { error: "Failed to reach Groq API. Check your network connection." },
+      { status: 502 }
+    );
+  }
+}
