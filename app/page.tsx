@@ -6,6 +6,7 @@ import { RoleFocusProvider } from "@/components/RoleFocusContext";
 import RoleFocusBar from "@/components/RoleFocusBar";
 import Skills from "@/components/Skills";
 import ProjectsSection from "@/components/ProjectsSection";
+import JdMatcher from "@/components/JdMatcher";
 import ExperienceSection from "@/components/ExperienceSection";
 import AnalyticsLab from "@/components/AnalyticsLab";
 import Education from "@/components/Education";
@@ -29,6 +30,7 @@ export default function Home() {
             <RoleFocusBar />
             <Skills />
             <ProjectsSection />
+            <JdMatcher />
           </RoleFocusProvider>
         </Suspense>
 
