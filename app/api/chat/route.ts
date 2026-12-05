@@ -6,7 +6,11 @@ interface ChatMessage {
 }
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const GROQ_MODEL = "llama-3.1-8b-instant";
+const GROQ_MODELS = [
+  "llama-3.1-8b-instant",
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b",
+];
 
 // Ground the assistant strictly in the centralized portfolio data file
 function buildSystemPrompt(): string {
@@ -67,46 +71,64 @@ export async function POST(request: Request) {
   }
 
   try {
-    const groqRes = await fetch(GROQ_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        temperature: 0.2,
-        max_tokens: 450,
-        messages: [
-          { role: "system", content: buildSystemPrompt() },
-          ...sanitizedMessages,
-        ],
-      }),
-    });
+    let lastErrorStatus = 502;
+    let lastErrorText = "No available Groq model succeeded.";
 
-    if (!groqRes.ok) {
-      const errText = await groqRes.text();
-      return Response.json(
-        {
-          error: `Groq API error (${groqRes.status}): ${errText.slice(0, 200)}`,
+    for (const model of GROQ_MODELS) {
+      const groqRes = await fetch(GROQ_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
         },
-        { status: 502 }
-      );
+        body: JSON.stringify({
+          model,
+          temperature: 0.2,
+          max_tokens: 450,
+          messages: [
+            { role: "system", content: buildSystemPrompt() },
+            ...sanitizedMessages,
+          ],
+        }),
+      });
+
+      if (!groqRes.ok) {
+        const errText = await groqRes.text();
+        lastErrorStatus = groqRes.status;
+        lastErrorText = errText;
+        // Retry with the next model only when this model ID is unavailable on the account
+        if (groqRes.status === 404 || errText.includes("model_not_found")) {
+          continue;
+        }
+        return Response.json(
+          {
+            error: `Groq API error (${groqRes.status}): ${errText.slice(0, 200)}`,
+          },
+          { status: 502 }
+        );
+      }
+
+      const data = (await groqRes.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+
+      const reply = data.choices?.[0]?.message?.content?.trim();
+      if (!reply) {
+        return Response.json(
+          { error: "Empty response received from Groq." },
+          { status: 502 }
+        );
+      }
+
+      return Response.json({ reply });
     }
 
-    const data = (await groqRes.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-
-    const reply = data.choices?.[0]?.message?.content?.trim();
-    if (!reply) {
-      return Response.json(
-        { error: "Empty response received from Groq." },
-        { status: 502 }
-      );
-    }
-
-    return Response.json({ reply });
+    return Response.json(
+      {
+        error: `Groq API error (${lastErrorStatus}): ${lastErrorText.slice(0, 200)}`,
+      },
+      { status: 502 }
+    );
   } catch {
     return Response.json(
       { error: "Failed to reach Groq API. Check your network connection." },
