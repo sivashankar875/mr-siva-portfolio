@@ -7,6 +7,7 @@ import RoleFocusBar from "@/components/RoleFocusBar";
 import Skills from "@/components/Skills";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import AnalyticsLab from "@/components/AnalyticsLab";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -32,6 +33,9 @@ export default function Home() {
         </Suspense>
 
         <ExperienceSection />
+        <Suspense fallback={null}>
+          <AnalyticsLab />
+        </Suspense>
         <Education />
         <Contact />
       </main>

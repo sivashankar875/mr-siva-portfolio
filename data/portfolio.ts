@@ -102,6 +102,15 @@ export interface InternshipItem {
   certificateNote: string;
 }
 
+export interface AnalyticsSampleRow {
+  crop: string;
+  season: "Kharif" | "Rabi";
+  region: "Central India" | "North India" | "South India";
+  rainfallMm: number;
+  soilMoisturePct: number;
+  yieldTonsPerHa: number;
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -1167,6 +1176,39 @@ ORDER BY avg_yield DESC;`,
         spokenScript: string;
       }
     >,
+  },
+
+  analyticsLab: {
+    title: "Live Analytics Lab",
+    subtitle:
+      "Interactive agriculture-themed dashboards demonstrating data cleaning, SQL aggregation, KPI tracking, and decision recommendations (using a bundled sample dataset aligned with Agri360).",
+    dataset: [
+      { crop: "Wheat", season: "Rabi", region: "North India", rainfallMm: 185, soilMoisturePct: 54, yieldTonsPerHa: 4.2 },
+      { crop: "Wheat", season: "Rabi", region: "Central India", rainfallMm: 160, soilMoisturePct: 49, yieldTonsPerHa: 3.7 },
+      { crop: "Rice", season: "Kharif", region: "South India", rainfallMm: 940, soilMoisturePct: 76, yieldTonsPerHa: 4.5 },
+      { crop: "Rice", season: "Kharif", region: "North India", rainfallMm: 780, soilMoisturePct: 68, yieldTonsPerHa: 3.9 },
+      { crop: "Soybean", season: "Kharif", region: "Central India", rainfallMm: 690, soilMoisturePct: 61, yieldTonsPerHa: 2.6 },
+      { crop: "Maize", season: "Kharif", region: "South India", rainfallMm: 620, soilMoisturePct: 58, yieldTonsPerHa: 3.4 },
+      { crop: "Chickpea", season: "Rabi", region: "Central India", rainfallMm: 140, soilMoisturePct: 44, yieldTonsPerHa: 1.9 },
+      { crop: "Mustard", season: "Rabi", region: "North India", rainfallMm: 155, soilMoisturePct: 47, yieldTonsPerHa: 2.2 },
+    ] satisfies AnalyticsSampleRow[],
+    howIBuiltIt: {
+      cleaningSteps:
+        "Standardized crop & region labels, validated numeric bounds (rainfall > 0, moisture 0–100%), and removed duplicate season-region entries before aggregation.",
+      sqlSnippet: `SELECT
+  season,
+  region,
+  COUNT(*) AS crop_records,
+  ROUND(AVG(yield_tons_per_ha), 2) AS avg_yield,
+  ROUND(AVG(soil_moisture_pct), 1) AS avg_moisture
+FROM agri_sample_observations
+GROUP BY season, region
+ORDER BY avg_yield DESC;`,
+      insight:
+        "Kharif crops (Rice, Maize) show higher yield sensitivity to soil moisture above 60%, whereas Rabi crops (Wheat, Chickpea, Mustard) maintain steady output under lower rainfall when moisture stays near 45–55%.",
+      recommendation:
+        "Segment irrigation alerts by season rather than a single global threshold—prioritizing pre-sowing moisture checks in Central India Rabi plots.",
+    },
   },
 
   chatbot: {
