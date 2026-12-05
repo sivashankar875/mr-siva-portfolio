@@ -14,7 +14,7 @@ export default function RoleFocusBar() {
         <div className="flex flex-col gap-1">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sky-400">
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>Tailor Portfolio For:</span>
+            <span>Tailor for Role:</span>
           </div>
           <p className="text-xs text-slate-400">{activeProfile.tagline}</p>
         </div>
@@ -38,7 +38,7 @@ export default function RoleFocusBar() {
                     : "border-slate-800 bg-slate-900/75 text-slate-400 hover:border-slate-700 hover:text-slate-200"
                 }`}
               >
-                {isActive && profile.role !== "All Roles" && (
+                {isActive && profile.role !== "All" && (
                   <Sparkles className="h-3 w-3 text-sky-400" />
                 )}
                 <span>{profile.role}</span>

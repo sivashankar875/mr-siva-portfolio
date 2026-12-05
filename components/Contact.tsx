@@ -13,12 +13,19 @@ import {
 import { portfolioData } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 
-// Contact section with interactive message form, mailto fallback, copy-email button, and social links
+const inquiryPills = [
+  "GenAI Engineer Role",
+  "Full Stack Role",
+  "Data & ML Collaboration",
+  "Freelance / Project",
+];
+
+// Contact section with interactive message form, inquiry pills, mailto fallback, copy-email button, and social links
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [inquiryType, setInquiryType] = useState("GenAI Engineer Role / Internship");
+  const [inquiryType, setInquiryType] = useState(inquiryPills[0]);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -246,31 +253,28 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="contact-role"
-                      className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-                    >
+                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400">
                       Role / Inquiry Type
-                    </label>
-                    <select
-                      id="contact-role"
-                      value={inquiryType}
-                      onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-900/90 px-3.5 py-2.5 text-xs text-white outline-none focus:border-sky-400/60"
-                    >
-                      <option value="GenAI Engineer Role / Internship">
-                        GenAI Engineer Role / Internship
-                      </option>
-                      <option value="Full Stack Developer Role">
-                        Full Stack Developer Role
-                      </option>
-                      <option value="Data Analytics / ML Collaboration">
-                        Data Analytics / ML Collaboration
-                      </option>
-                      <option value="Freelance / Project Inquiry">
-                        Freelance / Project Inquiry
-                      </option>
-                    </select>
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {inquiryPills.map((pill) => {
+                        const active = inquiryType === pill;
+                        return (
+                          <button
+                            key={pill}
+                            type="button"
+                            onClick={() => setInquiryType(pill)}
+                            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all ${
+                              active
+                                ? "border-sky-400/70 bg-sky-500/15 text-sky-200"
+                                : "border-slate-800 bg-slate-900/90 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                            }`}
+                          >
+                            {pill}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div>

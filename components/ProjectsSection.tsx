@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import {
   FolderGit2,
@@ -17,6 +17,7 @@ import {
 } from "@/data/portfolio";
 import { GitHubIcon } from "@/components/SocialIcons";
 import ArchitectureModal from "@/components/ArchitectureModal";
+import LiveGitHubRepos from "@/components/LiveGitHubRepos";
 import { useRoleFocus } from "@/components/RoleFocusContext";
 
 type FilterOption = "All" | ProjectCategory;
@@ -53,7 +54,7 @@ export default function ProjectsSection() {
   }, [activeCategory, activeProfile.priorityProjectIds]);
 
   const topPriorityId =
-    activeRole !== "All Roles" ? activeProfile.priorityProjectIds[0] : null;
+    activeRole !== "All" ? activeProfile.priorityProjectIds[0] : null;
 
   return (
     <section id="projects" className="border-b border-slate-800/60 py-20 sm:py-24">
@@ -79,7 +80,7 @@ export default function ProjectsSection() {
                 Filter by domain and open{" "}
                 <span className="text-sky-300">View Architecture</span> to inspect
                 the system flow or live query/config preview.
-                {activeRole !== "All Roles" && (
+                {activeRole !== "All" && (
                   <span className="ml-1.5 font-mono text-xs text-emerald-300">
                     (Sorted for {activeRole})
                   </span>
@@ -283,6 +284,15 @@ export default function ProjectsSection() {
               );
             })}
           </div>
+
+          {/* Live Dynamic GitHub Repositories Feed */}
+          <Suspense
+            fallback={
+              <div className="mt-14 h-48 animate-pulse rounded-2xl border border-slate-800 bg-[#0b1120]" />
+            }
+          >
+            <LiveGitHubRepos />
+          </Suspense>
         </motion.div>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   MessageSquareText,
@@ -8,12 +9,12 @@ import {
   Send,
   Sparkles,
   Loader2,
-  Bot,
   Volume2,
   VolumeX,
   Square,
   Mic,
   MicOff,
+  Compass,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
@@ -53,10 +54,90 @@ interface OpenChatDetail {
 const INITIAL_MESSAGE: Message = {
   role: "assistant",
   content:
-    "Hi! I'm Siva's AI Twin. Ask me anything in first person—like my NEXUS RAG pipeline, tech stack, BhoomiQ, or why I'm excited to build as a GenAI Engineer.",
+    "Hi! I'm Siva's AI Twin. Ask me anything in first person—or say things like \"go to projects\", \"show skills\", or \"download resume\" to navigate!",
 };
 
-// Voice-enabled first-person "Siva AI Twin" chatbot widget
+// Animated audio-waveform bars shown when the AI Twin is speaking
+function AudioWaveform({ active }: { active: boolean }) {
+  const heights = [40, 85, 60, 100, 55];
+  return (
+    <div
+      className="flex h-4 items-end gap-0.5"
+      aria-hidden="true"
+      title={active ? "Speaking..." : "Idle"}
+    >
+      {heights.map((h, i) => (
+        <motion.span
+          key={i}
+          animate={
+            active
+              ? { height: ["25%", `${h}%`, "30%"] }
+              : { height: "25%" }
+          }
+          transition={
+            active
+              ? {
+                  duration: 0.55,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  delay: i * 0.1,
+                }
+              : { duration: 0.2 }
+          }
+          className={`w-0.5 rounded-full ${
+            active ? "bg-cyan-300" : "bg-slate-600"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
+// Detect voice/text navigation commands and execute smooth page navigation
+function tryExecuteVoiceNavigation(rawText: string): string | null {
+  const text = rawText.toLowerCase().trim();
+
+  const scrollToSection = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.hash = selector;
+    }
+  };
+
+  if (/\b(go to|show|open|scroll to|jump to)\b.*\bprojects?\b/.test(text)) {
+    scrollToSection("#projects");
+    return "Sure! Taking you to my Projects section where you can inspect NEXUS, CyberTech AI, BhoomiQ, and my live GitHub repos.";
+  }
+  if (/\b(go to|show|open|scroll to|jump to)\b.*\bskills?\b/.test(text)) {
+    scrollToSection("#skills");
+    return "Scrolling to my Interactive Skills Matrix now.";
+  }
+  if (/\b(go to|show|open|scroll to|jump to)\b.*\bcontact\b/.test(text)) {
+    scrollToSection("#contact");
+    return "Opening my Contact section so you can message me or copy my email.";
+  }
+  if (/\b(go to|show|open|scroll to|jump to)\b.*\babout\b/.test(text)) {
+    scrollToSection("#about");
+    return "Scrolling to my About section and live GitHub contribution graph.";
+  }
+  if (/\b(go to|show|open|scroll to|jump to)\b.*\b(education|milestones?)\b/.test(text)) {
+    scrollToSection("#education");
+    return "Here is my Education and Milestones section.";
+  }
+  if (/\b(download|open|get)\b.*\bresume\b/.test(text)) {
+    const link = document.createElement("a");
+    link.href = portfolioData.brand.resumeUrl;
+    link.download = "Resumemain.pdf";
+    link.click();
+    return "Downloading my resume (Resumemain.pdf) right now.";
+  }
+
+  return null;
+}
+
+// Voice-enabled first-person "Siva AI Twin" with waveform avatar, voice selector, and voice navigation
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
@@ -66,9 +147,38 @@ export default function ChatWidget() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [voiceNotice, setVoiceNotice] = useState("");
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>("");
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionInstanceLike | null>(null);
+
+  // Load available browser TTS voices
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+
+    const loadVoices = () => {
+      const available = window.speechSynthesis
+        .getVoices()
+        .filter((v) => v.lang.startsWith("en"));
+      setVoices(available);
+      if (available.length > 0 && !selectedVoiceURI) {
+        const preferred =
+          available.find((v) =>
+            /natural|google|microsoft|daniel|samantha/i.test(v.name)
+          ) ?? available[0];
+        setSelectedVoiceURI(preferred.voiceURI);
+      }
+    };
+
+    loadVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
+    };
+  }, [selectedVoiceURI]);
 
   const stopSpeaking = useCallback(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -85,14 +195,18 @@ export default function ChatWidget() {
       window.speechSynthesis.cancel();
       const cleaned = text.replace(/[*_`#]/g, "");
       const utterance = new SpeechSynthesisUtterance(cleaned);
-      utterance.rate = 1.03;
+      const chosenVoice = voices.find((v) => v.voiceURI === selectedVoiceURI);
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+      }
+      utterance.rate = 1.02;
       utterance.pitch = 1.0;
       utterance.onend = () => setIsSpeaking(false);
       utterance.onerror = () => setIsSpeaking(false);
       setIsSpeaking(true);
       window.speechSynthesis.speak(utterance);
     },
-    []
+    [selectedVoiceURI, voices]
   );
 
   // Scroll to newest message whenever chat updates
@@ -108,7 +222,7 @@ export default function ChatWidget() {
     };
   }, [stopSpeaking]);
 
-  // Allow CommandPalette and Project "Hear Siva Explain" buttons to open the AI Twin
+  // Allow Hero, CommandPalette, and Project "Hear Siva Explain" buttons to open the AI Twin
   useEffect(() => {
     const onOpenChat = (event: Event) => {
       const customEvent = event as CustomEvent<OpenChatDetail | undefined>;
@@ -141,14 +255,29 @@ export default function ChatWidget() {
       const trimmed = text.trim();
       if (!trimmed || loading) return;
 
+      setInput("");
+      setVoiceNotice("");
+
+      // Check for voice-controlled portfolio navigation intents first
+      const navConfirmation = tryExecuteVoiceNavigation(trimmed);
+      if (navConfirmation) {
+        setMessages((prev) => [
+          ...prev,
+          { role: "user", content: trimmed },
+          { role: "assistant", content: navConfirmation },
+        ]);
+        if (autoSpeak) {
+          speakText(navConfirmation);
+        }
+        return;
+      }
+
       const nextMessages: Message[] = [
         ...messages,
         { role: "user", content: trimmed },
       ];
       setMessages(nextMessages);
-      setInput("");
       setLoading(true);
-      setVoiceNotice("");
 
       try {
         const res = await fetch("/api/chat", {
@@ -257,20 +386,29 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="mb-3 flex h-[500px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1120] shadow-2xl shadow-black/70"
+            className="mb-3 flex h-[540px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1120] shadow-2xl shadow-black/70"
             role="dialog"
             aria-label={portfolioData.chatbot.title}
           >
-            {/* Widget Header */}
+            {/* Widget Header with AI Twin Avatar & Live Waveform */}
             <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/30">
-                  <Bot className="h-4 w-4" />
-                </span>
+                <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-sky-400/50">
+                  <Image
+                    src="/siva-portrait.png"
+                    alt="Siva AI Twin"
+                    fill
+                    sizes="36px"
+                    className="object-cover object-top"
+                  />
+                </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">
-                    {portfolioData.chatbot.title}
-                  </h3>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-white">
+                      {portfolioData.chatbot.title}
+                    </h3>
+                    <AudioWaveform active={isSpeaking} />
+                  </div>
                   <p className="text-[10px] text-slate-400">
                     {portfolioData.chatbot.subtitle}
                   </p>
@@ -324,16 +462,33 @@ export default function ChatWidget() {
               </div>
             </div>
 
+            {/* Voice Selector + Navigation Hint Bar */}
+            {voices.length > 0 && (
+              <div className="flex items-center justify-between gap-2 border-b border-slate-800/70 bg-slate-950/80 px-3 py-1.5">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
+                  <Compass className="h-3 w-3 text-sky-400" />
+                  Voice Nav Ready
+                </span>
+                <select
+                  aria-label="Select AI Twin voice"
+                  value={selectedVoiceURI}
+                  onChange={(e) => setSelectedVoiceURI(e.target.value)}
+                  className="max-w-[175px] truncate rounded border border-slate-800 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-slate-300 outline-none"
+                >
+                  {voices.map((v) => (
+                    <option key={v.voiceURI} value={v.voiceURI}>
+                      {v.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
             {/* Suggested Question Chips */}
             <div className="border-b border-slate-800/80 bg-slate-950/60 px-3 py-2.5">
-              <div className="mb-1.5 flex items-center justify-between">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  Suggested Questions
-                </p>
-                <span className="font-mono text-[10px] text-slate-500">
-                  {autoSpeak ? "🔊 Voice On" : "🔇 Muted"}
-                </span>
-              </div>
+              <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                Recruiter Starters
+              </p>
               <div className="flex flex-wrap gap-1.5">
                 {portfolioData.chatbot.suggestedQuestions.map((question) => (
                   <button
@@ -419,7 +574,7 @@ export default function ChatWidget() {
                 placeholder={
                   isListening
                     ? "Listening... speak now"
-                    : "Ask Siva about projects, stack, or role..."
+                    : 'Ask me anything or say "go to projects"...'
                 }
                 disabled={loading}
                 className="flex-1 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-400/60"

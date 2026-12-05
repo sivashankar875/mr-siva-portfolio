@@ -19,7 +19,7 @@ const RoleFocusContext = createContext<RoleFocusContextValue | null>(null);
 
 // Shared client state for the "Tailor Portfolio For" interview role switcher
 export function RoleFocusProvider({ children }: { children: ReactNode }) {
-  const [activeRole, setActiveRole] = useState<RoleFocus>("All Roles");
+  const [activeRole, setActiveRole] = useState<RoleFocus>("All");
 
   const activeProfile = useMemo<RoleFocusProfile>(() => {
     const profiles: RoleFocusProfile[] = portfolioData.roleFocusProfiles;

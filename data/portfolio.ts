@@ -7,10 +7,10 @@ export type ProjectCategory =
   | "Data Analytics";
 
 export type RoleFocus =
-  | "All Roles"
-  | "GenAI Engineer"
-  | "Full Stack Developer"
-  | "Data Analyst";
+  | "All"
+  | "GenAI / AI Agents"
+  | "Full Stack"
+  | "Data & ML";
 
 export interface ArchitectureStep {
   step: number;
@@ -159,16 +159,19 @@ export const portfolioData = {
 
   roleFocusProfiles: [
     {
-      role: "All Roles",
+      role: "All",
       tagline: "Showing full-breadth GenAI, Full Stack, Mobile & Data Analytics capabilities.",
       highlightedSkills: [],
       priorityProjectIds: ["nexus", "cybertech-ai", "bhoomiq", "decodelabs-eda"],
     },
     {
-      role: "GenAI Engineer",
-      tagline: "Highlighting RAG pipelines, vector embeddings, ChromaDB retrieval, and LLM inference.",
+      role: "GenAI / AI Agents",
+      tagline: "Highlighting Python, AI, ML, GenAI, LLMs, RAG pipelines, AI Agents, and ChromaDB.",
       highlightedSkills: [
         "Python",
+        "AI & ML",
+        "GenAI & LLMs",
+        "AI Agents",
         "RAG Pipelines",
         "Sentence Transformers",
         "Groq LLM API",
@@ -181,7 +184,7 @@ export const portfolioData = {
       priorityProjectIds: ["nexus", "cybertech-ai", "bhoomiq", "decodelabs-eda"],
     },
     {
-      role: "Full Stack Developer",
+      role: "Full Stack",
       tagline: "Highlighting Next.js, React, TypeScript, 3D WebGL, Flutter mobile, and REST APIs.",
       highlightedSkills: [
         "TypeScript",
@@ -204,11 +207,12 @@ export const portfolioData = {
       priorityProjectIds: ["cybertech-ai", "bhoomiq", "nexus", "decodelabs-eda"],
     },
     {
-      role: "Data Analyst",
-      tagline: "Highlighting SQL, Python, EDA, data cleaning, PivotTables, and PivotCharts.",
+      role: "Data & ML",
+      tagline: "Highlighting Python, SQL, AI & ML, EDA, data cleaning, PivotTables, and PivotCharts.",
       highlightedSkills: [
         "Python",
         "SQL",
+        "AI & ML",
         "Exploratory Data Analysis (EDA)",
         "Data Cleaning & Prep",
         "SQLite / SQL",
@@ -259,8 +263,11 @@ export const portfolioData = {
     },
     {
       category: "ML / GenAI",
-      description: "Retrieval-augmented generation, embeddings, LLM inference, and data exploration.",
+      description: "Retrieval-augmented generation, AI agents, embeddings, LLM inference, and data exploration.",
       skills: [
+        "AI & ML",
+        "GenAI & LLMs",
+        "AI Agents",
         "RAG Pipelines",
         "Sentence Transformers",
         "Groq LLM API",
@@ -893,11 +900,11 @@ export const portfolioData = {
 
   chatbot: {
     title: "Siva AI Twin",
-    subtitle: "First-person AI Twin • Grounded in Siva's portfolio",
+    subtitle: "First-person AI Twin • Voice & Chat",
     suggestedQuestions: [
-      "Explain NEXUS RAG pipeline",
-      "What is Siva's tech stack?",
-      "Why hire Siva?",
+      "Tell me about your education journey",
+      "Walk me through NEXUS RAG",
+      "Why should we hire you?",
     ],
   },
 };
