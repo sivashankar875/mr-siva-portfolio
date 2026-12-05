@@ -81,9 +81,41 @@ export default function CommandPalette() {
         id: "nav-projects",
         label: "Jump to Projects",
         group: "Navigate",
-        keywords: "projects nexus cybertech bhoomiq decodelabs",
+        keywords: "projects nexus cybertech bhoomiq decodelabs agri360",
         icon: "nav",
         onSelect: () => jumpTo("#projects"),
+      },
+      {
+        id: "nav-experience",
+        label: "Jump to Experience (Proof of Work)",
+        group: "Navigate",
+        keywords: "experience internships decodelabs flyrank anmeda",
+        icon: "nav",
+        onSelect: () => jumpTo("#experience"),
+      },
+      {
+        id: "nav-analytics-lab",
+        label: "Jump to Live Analytics Lab",
+        group: "Navigate",
+        keywords: "analytics lab recharts dashboard sql agri360",
+        icon: "nav",
+        onSelect: () => jumpTo("#analytics-lab"),
+      },
+      {
+        id: "nav-jd-matcher",
+        label: "Jump to JD Matcher",
+        group: "Navigate",
+        keywords: "jd matcher job description recruiter",
+        icon: "nav",
+        onSelect: () => jumpTo("#jd-matcher"),
+      },
+      {
+        id: "nav-csv-insights",
+        label: "Jump to CSV-to-Insights Demo",
+        group: "Navigate",
+        keywords: "csv upload papaparse insights chart",
+        icon: "nav",
+        onSelect: () => jumpTo("#csv-insights"),
       },
       {
         id: "nav-education",
@@ -100,6 +132,50 @@ export default function CommandPalette() {
         keywords: "contact email hire",
         icon: "nav",
         onSelect: () => jumpTo("#contact"),
+      },
+      {
+        id: "page-case-agri360",
+        label: "Open Case Study: Agri360",
+        group: "Navigate",
+        keywords: "case study agri360 data analyst",
+        icon: "nav",
+        onSelect: () => {
+          closePalette();
+          window.location.href = "/projects/agri360";
+        },
+      },
+      {
+        id: "page-case-bhoomiq",
+        label: "Open Case Study: BhoomIQ",
+        group: "Navigate",
+        keywords: "case study bhoomiq krishi mitra flutter",
+        icon: "nav",
+        onSelect: () => {
+          closePalette();
+          window.location.href = "/projects/bhoomiq";
+        },
+      },
+      {
+        id: "page-case-decodelabs",
+        label: "Open Case Study: DecodeLabs EDA",
+        group: "Navigate",
+        keywords: "case study decodelabs eda excel",
+        icon: "nav",
+        onSelect: () => {
+          closePalette();
+          window.location.href = "/projects/decodelabs-eda";
+        },
+      },
+      {
+        id: "page-notes",
+        label: "Open Notes (SQL Window Functions)",
+        group: "Navigate",
+        keywords: "notes blog sql window functions",
+        icon: "nav",
+        onSelect: () => {
+          closePalette();
+          window.location.href = "/notes";
+        },
       },
       {
         id: "action-copy-email",

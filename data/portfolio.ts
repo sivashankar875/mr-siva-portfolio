@@ -111,6 +111,16 @@ export interface AnalyticsSampleRow {
   yieldTonsPerHa: number;
 }
 
+export interface NoteItem {
+  slug: string;
+  title: string;
+  tag: string;
+  status: string;
+  summary: string;
+  outline: string[];
+  codeSnippet?: string;
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -1210,6 +1220,30 @@ ORDER BY avg_yield DESC;`,
         "Segment irrigation alerts by season rather than a single global threshold—prioritizing pre-sowing moisture checks in Central India Rabi plots.",
     },
   },
+
+  notes: [
+    {
+      slug: "sql-window-functions-outline",
+      title: "SQL Window Functions for Data Analysts",
+      tag: "SQL • Data Analytics",
+      status: "Starter Outline • TODO(Siva): expand with examples",
+      summary:
+        "Practical reference outline on using OVER(), PARTITION BY, ranking functions, and rolling aggregations without collapsing row-level granularity.",
+      outline: [
+        "GROUP BY vs. OVER(PARTITION BY ...): preserving row-level detail while computing group metrics.",
+        "Ranking functions: ROW_NUMBER() vs. RANK() vs. DENSE_RANK() for top-N per category.",
+        "Time-series comparisons: LAG() and LEAD() for month-over-month or order-to-order deltas.",
+        "Running totals & moving averages using ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.",
+      ],
+      codeSnippet: `SELECT
+  category,
+  order_month,
+  monthly_revenue,
+  DENSE_RANK() OVER (PARTITION BY order_month ORDER BY monthly_revenue DESC) AS category_rank,
+  LAG(monthly_revenue) OVER (PARTITION BY category ORDER BY order_month) AS prev_month_revenue
+FROM monthly_category_sales;`,
+    },
+  ] satisfies NoteItem[],
 
   chatbot: {
     title: "Siva AI Twin",
