@@ -1,10 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, MapPin, CheckCircle2, BookOpen } from "lucide-react";
+import {
+  GraduationCap,
+  MapPin,
+  CheckCircle2,
+  BookOpen,
+  Award,
+} from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-// Education section highlighting Siva's Integrated M.Tech in Data Science at VIT Bhopal
+// Education & Milestones section highlighting VIT Bhopal degree and key engineering milestones
 export default function Education() {
   return (
     <section
@@ -20,13 +26,14 @@ export default function Education() {
         >
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-sky-400">
             <GraduationCap className="h-3.5 w-3.5" />
-            <span>04. Education</span>
+            <span>04. Education & Milestones</span>
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Academic foundation in Data Science
+            Academic foundation & project milestones
           </h2>
 
+          {/* Degree Cards */}
           <div className="mt-10 space-y-6">
             {portfolioData.education.map((edu) => (
               <div
@@ -94,6 +101,41 @@ export default function Education() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Compact Certifications & Milestones Grid */}
+          <div className="mt-10">
+            <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-300">
+              <Award className="h-4 w-4 text-sky-400" />
+              <span>Certifications & Milestones</span>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {portfolioData.milestones.map((milestone) => (
+                <div
+                  key={milestone.title}
+                  className="rounded-2xl border border-slate-800/80 bg-[#0b1120] p-5 transition-colors hover:border-sky-400/35"
+                >
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-md border border-indigo-400/25 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-300">
+                      {milestone.category}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-400">
+                      {milestone.date}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold text-white sm:text-base">
+                    {milestone.title}
+                  </h3>
+                  <p className="mt-0.5 font-mono text-xs text-sky-400/90">
+                    {milestone.issuer}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                    {milestone.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

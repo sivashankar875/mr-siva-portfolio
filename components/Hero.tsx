@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -10,12 +10,56 @@ import {
   ChevronUp,
   CheckCircle2,
   Mail,
+  Terminal,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import LiveGitHubBadge from "@/components/LiveGitHubBadge";
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 
-// Hero section featuring identity, CTAs, Live GitHub Repo badge, and 30-Second Recruiter Summary toggle
+// Smooth cycling typewriter for Hero role phrases
+function RoleTypewriter() {
+  const phrases = portfolioData.hero.typewriterRoles;
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = phrases[phraseIdx];
+
+    if (!deleting && charIdx === currentPhrase.length) {
+      const pauseTimer = setTimeout(() => setDeleting(true), 1700);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (deleting && charIdx === 0) {
+      const nextTimer = setTimeout(() => {
+        setDeleting(false);
+        setPhraseIdx((prev) => (prev + 1) % phrases.length);
+      }, 260);
+      return () => clearTimeout(nextTimer);
+    }
+
+    const speed = deleting ? 28 : 52;
+    const tickTimer = setTimeout(() => {
+      setCharIdx((prev) => prev + (deleting ? -1 : 1));
+    }, speed);
+
+    return () => clearTimeout(tickTimer);
+  }, [charIdx, deleting, phraseIdx, phrases]);
+
+  return (
+    <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-800/90 bg-[#0b1120]/90 px-3.5 py-2 font-mono text-xs text-sky-300 sm:text-sm">
+      <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+      <span>{phrases[phraseIdx].slice(0, charIdx)}</span>
+      <span
+        aria-hidden="true"
+        className="inline-block h-4 w-0.5 animate-pulse bg-sky-400"
+      />
+    </div>
+  );
+}
+
+// Hero section featuring identity, cycling typewriter, Live GitHub Repo badge, and 30-Second Recruiter Summary toggle
 export default function Hero() {
   const [summaryOpen, setSummaryOpen] = useState(false);
 
@@ -24,10 +68,10 @@ export default function Hero() {
       id="hero"
       className="relative overflow-hidden border-b border-slate-800/60 bg-grid-pattern py-20 sm:py-28"
     >
-      {/* Ambient background glow */}
+      {/* Ambient radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-sky-500/15 via-indigo-500/10 to-transparent blur-3xl"
+        className="pointer-events-none absolute -top-32 left-1/2 h-[440px] w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-sky-500/15 via-indigo-500/10 to-transparent blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -55,7 +99,7 @@ export default function Hero() {
             </Suspense>
           </div>
 
-          {/* Name & Tagline */}
+          {/* Name & Headline */}
           <p className="mb-2 font-mono text-sm uppercase tracking-[0.2em] text-sky-400">
             {portfolioData.brand.fullName} • {portfolioData.brand.logo}
           </p>
@@ -68,11 +112,14 @@ export default function Hero() {
             {portfolioData.hero.headlineSuffix}
           </h1>
 
+          {/* Cycling Role Typewriter */}
+          <RoleTypewriter />
+
           <p className="mt-4 text-base font-medium text-slate-200 sm:text-lg">
             {portfolioData.brand.tagline}
           </p>
 
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
             {portfolioData.hero.subheadline}
           </p>
 

@@ -1,16 +1,32 @@
 // Centralized portfolio data for MR. SIVA (G Sivashankar).
-// Edit any text, metrics, links, skills, or architecture steps here.
+// Edit any text, metrics, links, skills, milestones, or architecture steps here.
 
 export type ProjectCategory =
   | "GenAI / ML"
   | "Full Stack / Mobile"
   | "Data Analytics";
 
+export type RoleFocus =
+  | "All Roles"
+  | "GenAI Engineer"
+  | "Full Stack Developer"
+  | "Data Analyst";
+
 export interface ArchitectureStep {
   step: number;
   title: string;
   detail: string;
   tech: string;
+}
+
+export interface LivePreviewScenario {
+  id: string;
+  label: string;
+  inputLabel: string;
+  input: string;
+  outputLabel: string;
+  output: string;
+  metrics: string[];
 }
 
 export interface ProjectLink {
@@ -31,6 +47,11 @@ export interface ProjectItem {
   result: string;
   architectureSummary: string;
   architectureSteps: ArchitectureStep[];
+  livePreview: {
+    title: string;
+    description: string;
+    scenarios: LivePreviewScenario[];
+  };
   liveUrl?: string;
   githubLinks: ProjectLink[];
 }
@@ -49,6 +70,21 @@ export interface EducationItem {
   status: string;
   highlights: string[];
   coursework: string[];
+}
+
+export interface MilestoneItem {
+  title: string;
+  issuer: string;
+  date: string;
+  category: string;
+  summary: string;
+}
+
+export interface RoleFocusProfile {
+  role: RoleFocus;
+  tagline: string;
+  highlightedSkills: string[];
+  priorityProjectIds: string[];
 }
 
 export const portfolioData = {
@@ -85,6 +121,11 @@ export const portfolioData = {
     headlinePrefix: "Building intelligent",
     headlineHighlight: "GenAI & Full-Stack",
     headlineSuffix: "systems that ship.",
+    typewriterRoles: [
+      "Building RAG & GenAI Systems",
+      "Developing Full-Stack Web Apps",
+      "Engineering Data-Driven Solutions",
+    ],
     subheadline:
       "I am G Sivashankar — an aspiring GenAI Engineer combining RAG pipelines, vector search, and modern full-stack web & mobile engineering to turn raw data and LLM capabilities into real-world products.",
     primaryCta: "View Projects",
@@ -115,6 +156,69 @@ export const portfolioData = {
       },
     ],
   },
+
+  roleFocusProfiles: [
+    {
+      role: "All Roles",
+      tagline: "Showing full-breadth GenAI, Full Stack, Mobile & Data Analytics capabilities.",
+      highlightedSkills: [],
+      priorityProjectIds: ["nexus", "cybertech-ai", "bhoomiq", "decodelabs-eda"],
+    },
+    {
+      role: "GenAI Engineer",
+      tagline: "Highlighting RAG pipelines, vector embeddings, ChromaDB retrieval, and LLM inference.",
+      highlightedSkills: [
+        "Python",
+        "RAG Pipelines",
+        "Sentence Transformers",
+        "Groq LLM API",
+        "Prompt Engineering",
+        "Semantic Similarity Search",
+        "ChromaDB (Vector DB)",
+        "Flask",
+        "Next.js",
+      ],
+      priorityProjectIds: ["nexus", "cybertech-ai", "bhoomiq", "decodelabs-eda"],
+    },
+    {
+      role: "Full Stack Developer",
+      tagline: "Highlighting Next.js, React, TypeScript, 3D WebGL, Flutter mobile, and REST APIs.",
+      highlightedSkills: [
+        "TypeScript",
+        "JavaScript",
+        "Dart",
+        "HTML5",
+        "CSS3",
+        "Next.js",
+        "React",
+        "React Three Fiber",
+        "Flask",
+        "Flutter",
+        "Tailwind CSS",
+        "Framer Motion",
+        "GSAP",
+        "REST APIs",
+        "Git & GitHub",
+        "Vercel",
+      ],
+      priorityProjectIds: ["cybertech-ai", "bhoomiq", "nexus", "decodelabs-eda"],
+    },
+    {
+      role: "Data Analyst",
+      tagline: "Highlighting SQL, Python, EDA, data cleaning, PivotTables, and PivotCharts.",
+      highlightedSkills: [
+        "Python",
+        "SQL",
+        "Exploratory Data Analysis (EDA)",
+        "Data Cleaning & Prep",
+        "SQLite / SQL",
+        "Structured Datasets",
+        "Microsoft Excel",
+        "PivotTables & PivotCharts",
+      ],
+      priorityProjectIds: ["decodelabs-eda", "nexus", "bhoomiq", "cybertech-ai"],
+    },
+  ] satisfies RoleFocusProfile[],
 
   about: {
     heading: "Engineering at the intersection of AI and product craft.",
@@ -269,6 +373,59 @@ export const portfolioData = {
           tech: "Flask + Web UI",
         },
       ],
+      livePreview: {
+        title: "RAG Pipeline Query Simulator",
+        description:
+          "Inspect how NEXUS embeds a query, retrieves matching ChromaDB chunks, and prompts Groq for grounded synthesis.",
+        scenarios: [
+          {
+            id: "nexus-rag-query",
+            label: "Document Q&A Query",
+            inputLabel: "POST /ask (User Query + Collection)",
+            input: `{
+  "collection": "ml_lecture_notes",
+  "query": "How does ChromaDB rank retrieved document chunks?",
+  "top_k": 3
+}`,
+            outputLabel: "Retrieved Context + Groq Synthesized Answer",
+            output: `{
+  "retrieved_chunks": [
+    { "id": "chunk_14", "score": 0.91, "source": "rag_notes.pdf" },
+    { "id": "chunk_03", "score": 0.87, "source": "vector_db.txt" }
+  ],
+  "answer": "NEXUS embeds your query using Sentence Transformers and performs cosine similarity search in ChromaDB to fetch the top-K closest chunks before Groq synthesizes a grounded answer."
+}`,
+            metrics: [
+              "Embedder: Sentence Transformers",
+              "Vector Store: ChromaDB (top_k=3)",
+              "Inference: Groq LLM",
+            ],
+          },
+          {
+            id: "nexus-ingest",
+            label: "File Ingestion Config",
+            inputLabel: "POST /upload (Chunking & Indexing Pipeline)",
+            input: `{
+  "filename": "semester_notes.pdf",
+  "chunk_size": 500,
+  "chunk_overlap": 80,
+  "embedding_model": "all-MiniLM-L6-v2"
+}`,
+            outputLabel: "Indexing Summary",
+            output: `{
+  "status": "indexed",
+  "chunks_created": 24,
+  "collection": "personal_knowledge_base",
+  "ready_for_retrieval": true
+}`,
+            metrics: [
+              "Chunk Size: 500 chars",
+              "Overlap: 80 chars",
+              "Backend: Python / Flask",
+            ],
+          },
+        ],
+      },
       githubLinks: [
         {
           label: "GitHub Profile / NEXUS",
@@ -330,6 +487,56 @@ export const portfolioData = {
           tech: "React + Static Web",
         },
       ],
+      livePreview: {
+        title: "Scene & Motion Config Inspector",
+        description:
+          "Compare the 3D WebGL scene configuration and 2D motion timeline parameters used across CyberTech AI editions.",
+        scenarios: [
+          {
+            id: "cybertech-3d",
+            label: "3D WebGL Scene Config",
+            inputLabel: "React Three Fiber <Canvas /> Props",
+            input: `{
+  "variant": "CyberTech-AI-3D",
+  "camera": { "position": [0, 0, 5], "fov": 45 },
+  "lighting": ["ambientLight(0.5)", "pointLight([10, 10, 10])"],
+  "postprocessing": "subtle-bloom"
+}`,
+            outputLabel: "Render Profile",
+            output: `{
+  "renderer": "WebGL2",
+  "responsive_breakpoints": ["mobile", "tablet", "desktop"],
+  "interaction": "pointer-orbit + scroll-parallax"
+}`,
+            metrics: [
+              "Engine: React Three Fiber",
+              "Language: TypeScript",
+              "Target: 60fps Interactive",
+            ],
+          },
+          {
+            id: "cybertech-2d",
+            label: "2D GSAP Timeline",
+            inputLabel: "Motion Choreography Spec",
+            input: `{
+  "variant": "CyberTech-AI-2d",
+  "timeline": "gsap.timeline({ defaults: { ease: 'power3.out' } })",
+  "stagger": 0.08,
+  "glassmorphism": "backdrop-blur(16px) rgba(15, 23, 42, 0.65)"
+}`,
+            outputLabel: "Animation Sequence",
+            output: `{
+  "sequence": ["Hero Badge", "Headline Reveal", "Glass Cards", "CTA Glow"],
+  "reduced_motion_safe": true
+}`,
+            metrics: [
+              "Motion: GSAP + Framer Motion",
+              "UI: Glassmorphism",
+              "3 Dedicated Repos",
+            ],
+          },
+        ],
+      },
       githubLinks: [
         {
           label: "CyberTech AI 3D",
@@ -385,6 +592,56 @@ export const portfolioData = {
           tech: "Flutter / Dart",
         },
       ],
+      livePreview: {
+        title: "Open-Meteo Weather & Advisory Preview",
+        description:
+          "Inspect the REST request parameters and crop advisory payload consumed by BhoomiQ's Flutter client.",
+        scenarios: [
+          {
+            id: "bhoomiq-weather",
+            label: "Live Weather Forecast Call",
+            inputLabel: "GET Open-Meteo Forecast Endpoint",
+            input: `GET https://api.open-meteo.com/v1/forecast
+  ?latitude=23.2599
+  &longitude=77.4126
+  &current=temperature_2m,relative_humidity_2m,precipitation
+  &daily=temperature_2m_max,precipitation_probability_max`,
+            outputLabel: "Parsed Farmer Advisory View",
+            output: `{
+  "temperature_c": 29.4,
+  "humidity_pct": 64,
+  "rain_probability_pct": 20,
+  "advisory": "Low rain risk today — favorable window for scheduled irrigation and foliar spray."
+}`,
+            metrics: [
+              "Client: Flutter / Dart",
+              "Auth: Phone OTP",
+              "API: Open-Meteo REST",
+            ],
+          },
+          {
+            id: "bhoomiq-crop",
+            label: "Crop Guidance Lookup",
+            inputLabel: "Selected Crop Module",
+            input: `{
+  "crop": "Wheat (Rabi)",
+  "stage": "Crown Root Initiation",
+  "region": "Central India"
+}`,
+            outputLabel: "Guidance Checklist",
+            output: `{
+  "irrigation_note": "Apply first critical irrigation 21 days after sowing.",
+  "nutrient_tip": "Split nitrogen top-dressing after soil moisture check.",
+  "weather_sync": true
+}`,
+            metrics: [
+              "Cross-Platform: Android & iOS",
+              "Low-Bandwidth Friendly",
+              "Zero Paid Weather Key",
+            ],
+          },
+        ],
+      },
       githubLinks: [
         {
           label: "Krishi Mitra Repo",
@@ -445,6 +702,56 @@ export const portfolioData = {
           tech: "PivotCharts",
         },
       ],
+      livePreview: {
+        title: "EDA Cleaning & Pivot Summary",
+        description:
+          "Preview the data-hygiene pipeline and e-commerce PivotTable aggregation structure from Projects 1 & 2.",
+        scenarios: [
+          {
+            id: "eda-cleaning",
+            label: "Data Cleaning Rules",
+            inputLabel: "Raw Dataset Audit Checklist",
+            input: `{
+  "checks": ["duplicate_order_ids", "null_customer_fields", "mixed_date_formats"],
+  "derived_columns": ["Order_Month", "Revenue_Bucket", "Category_Group"]
+}`,
+            outputLabel: "Cleaned Table Readiness",
+            output: `{
+  "schema_standardized": true,
+  "null_handling": "flagged & resolved",
+  "ready_for_pivots": true
+}`,
+            metrics: [
+              "Tool: Microsoft Excel",
+              "Stage: Cleaning & Prep",
+              "2 Analytics Repos",
+            ],
+          },
+          {
+            id: "eda-pivot",
+            label: "PivotTable Slice Spec",
+            inputLabel: "E-Commerce EDA Dimensions",
+            input: `{
+  "rows": ["Product_Category", "Order_Month"],
+  "values": ["SUM(Revenue)", "COUNT(Order_ID)", "AVG(Order_Value)"],
+  "charts": ["Monthly Revenue Trend", "Category Share PivotChart"]
+}`,
+            outputLabel: "Analytical Output",
+            output: `{
+  "insights": [
+    "Top-performing category revenue breakdown",
+    "Month-over-month seasonal order peaks",
+    "Average order value comparison across segments"
+  ]
+}`,
+            metrics: [
+              "Aggregation: PivotTables",
+              "Visuals: PivotCharts",
+              "Focus: E-Commerce KPIs",
+            ],
+          },
+        ],
+      },
       githubLinks: [
         {
           label: "Analytics Project 1",
@@ -479,6 +786,42 @@ export const portfolioData = {
       ],
     },
   ] satisfies EducationItem[],
+
+  // Editable placeholders: customize exact certificate titles, issuers, or dates anytime
+  milestones: [
+    {
+      title: "DecodeLabs Data Analytics Projects 1 & 2",
+      issuer: "DecodeLabs / Self-Directed Case Studies",
+      date: "Completed • Placeholder Date",
+      category: "Data Analytics",
+      summary:
+        "Completed structured data cleaning, preparation, and e-commerce EDA dashboards using Excel PivotTables & PivotCharts.",
+    },
+    {
+      title: "End-to-End RAG System Build (NEXUS)",
+      issuer: "Personal GenAI Engineering Milestone",
+      date: "2025–2026 • Placeholder Date",
+      category: "GenAI / RAG",
+      summary:
+        "Architected a full-stack document Q&A pipeline combining Sentence Transformers, ChromaDB vector search, and Groq LLM inference.",
+    },
+    {
+      title: "3D & Interactive Web Suite (CyberTech AI)",
+      issuer: "Frontend Engineering Milestone",
+      date: "2025–2026 • Placeholder Date",
+      category: "Full Stack UI",
+      summary:
+        "Shipped three standalone AI startup landing experiences using React Three Fiber, TypeScript, GSAP, and Framer Motion.",
+    },
+    {
+      title: "Cross-Platform Mobile Build (BhoomiQ)",
+      issuer: "Mobile & API Integration Milestone",
+      date: "2025–2026 • Placeholder Date",
+      category: "Flutter / Mobile",
+      summary:
+        "Built a farmer-first Flutter app integrating OTP login, crop advisory workflows, and real-time Open-Meteo forecasts.",
+    },
+  ] satisfies MilestoneItem[],
 
   chatbot: {
     title: "Ask about Siva",

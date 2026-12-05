@@ -1,12 +1,14 @@
 "use client";
 
+import { Suspense } from "react";
 import { motion } from "framer-motion";
 import { User, Cpu, GraduationCap, Layers, Rocket } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import GitHubActivityCard from "@/components/GitHubActivityCard";
 
 const highlightIcons = [Cpu, GraduationCap, Layers, Rocket];
 
-// About section highlighting Siva's background, interests, and GenAI engineering goals
+// About section highlighting Siva's background, interests, GenAI goals, and live GitHub activity
 export default function About() {
   return (
     <section id="about" className="border-b border-slate-800/60 py-20 sm:py-24">
@@ -20,7 +22,7 @@ export default function About() {
           {/* Section Label */}
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-sky-400">
             <User className="h-3.5 w-3.5" />
-            <span>01. About Me</span>
+            <span>01. About</span>
           </div>
 
           <h2 className="max-w-2xl text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -80,6 +82,15 @@ export default function About() {
               })}
             </div>
           </div>
+
+          {/* Live GitHub Contribution Heatmap */}
+          <Suspense
+            fallback={
+              <div className="mt-10 h-40 animate-pulse rounded-2xl border border-slate-800 bg-[#0b1120]" />
+            }
+          >
+            <GitHubActivityCard />
+          </Suspense>
         </motion.div>
       </div>
     </section>
