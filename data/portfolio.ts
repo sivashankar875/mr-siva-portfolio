@@ -41,6 +41,10 @@ export interface ProjectItem {
   category: ProjectCategory;
   featured?: boolean;
   caseStudySlug?: string;
+  impact: {
+    metric: string;
+    outcome: string;
+  };
   problem: string;
   whatIBuilt: string;
   techStack: string[];
@@ -81,6 +85,21 @@ export interface SkillCategory {
   category: "Programming" | "ML / GenAI" | "Full Stack" | "Databases" | "Tools";
   description: string;
   skills: string[];
+}
+
+export interface InternshipItem {
+  id: string;
+  company: string;
+  role: string;
+  timeframe: string;
+  tools: string[];
+  whatIShipped: string;
+  impact: {
+    metric: string;
+    outcome: string;
+  };
+  proofLink?: string;
+  certificateNote: string;
 }
 
 export interface EducationItem {
@@ -339,6 +358,10 @@ export const portfolioData = {
       subtitle: "Full-Stack AI Personal Productivity Assistant (RAG)",
       category: "GenAI / ML",
       featured: true,
+      impact: {
+        metric: "TODO(Siva): add real metric (e.g., retrieval latency / lookup time saved)",
+        outcome: "Turned personal notes and PDFs into grounded, context-aware Q&A via ChromaDB + Groq.",
+      },
       problem:
         "Knowledge workers and students spend excessive time manually searching across personal notes, PDFs, and documents without getting grounded, context-aware answers.",
       whatIBuilt:
@@ -467,6 +490,10 @@ export const portfolioData = {
       subtitle: "3D, 2D & Glassmorphism AI Startup Landing Experiences",
       category: "Full Stack / Mobile",
       featured: true,
+      impact: {
+        metric: "3 Standalone UI Editions",
+        outcome: "Shipped 3D WebGL, 2D GSAP/Framer Motion, and glassmorphism landing pages for AI startups.",
+      },
       problem:
         "Modern AI startups need high-impact web presence across varied device capabilities—ranging from immersive WebGL 3D scenes to lightweight 2D and glassmorphism interfaces.",
       whatIBuilt:
@@ -587,6 +614,10 @@ export const portfolioData = {
       category: "Full Stack / Mobile",
       featured: true,
       caseStudySlug: "bhoomiq",
+      impact: {
+        metric: "TODO(Siva): add real metric (e.g., active testers / response speed)",
+        outcome: "Unified OTP onboarding, crop guidance, and live Open-Meteo weather forecasts in Flutter.",
+      },
       problem:
         "Indian farmers often lack a unified, accessible mobile experience that combines simple phone-based onboarding with actionable crop guidance and real-time local weather forecasts.",
       whatIBuilt:
@@ -685,6 +716,10 @@ export const portfolioData = {
       category: "Data Analytics",
       featured: true,
       caseStudySlug: "decodelabs-eda",
+      impact: {
+        metric: "2 End-to-End EDA Dashboards",
+        outcome: "Cleaned raw e-commerce logs and built PivotChart KPI views (TODO(Siva): add record count).",
+      },
       problem:
         "Raw e-commerce transaction logs contain missing values, duplicates, and inconsistent formatting that obscure revenue drivers, customer behavior, and category performance.",
       whatIBuilt:
@@ -800,6 +835,10 @@ export const portfolioData = {
       category: "Data Analytics",
       featured: true,
       caseStudySlug: "agri360",
+      impact: {
+        metric: "TODO(Siva): add real metric",
+        outcome: "TODO(Siva): add one-sentence measurable outcome for Agri360.",
+      },
       problem:
         "TODO(Siva): add real problem statement from Agri360 repo/README — agricultural stakeholders need unified visibility into crop, weather, and yield variables.",
       whatIBuilt:
@@ -955,6 +994,54 @@ ORDER BY avg_yield DESC;`,
       screenshots: [],
     },
   ] satisfies CaseStudy[],
+
+  internships: [
+    {
+      id: "decodelabs",
+      company: "DecodeLabs",
+      role: "Data Analyst Intern",
+      timeframe: "TODO(Siva): add internship dates",
+      tools: ["Microsoft Excel", "PivotTables", "PivotCharts", "Data Cleaning", "EDA"],
+      whatIShipped:
+        "Executed two end-to-end e-commerce data cleaning, preparation, and Exploratory Data Analysis (EDA) projects (Projects 1 & 2) surfacing category and seasonal trends.",
+      impact: {
+        metric: "TODO(Siva): add real metric (e.g., rows cleaned / KPIs delivered)",
+        outcome: "Transformed raw transaction tables into structured PivotChart dashboards for business review.",
+      },
+      proofLink: "https://github.com/sivashankar875/DecodeLabs-DataAnalytics-Project1",
+      certificateNote: "TODO(Siva): add DecodeLabs completion certificate link or PDF path",
+    },
+    {
+      id: "flyrank-ai",
+      company: "FlyRank AI",
+      role: "Machine Learning Engineer Intern",
+      timeframe: "TODO(Siva): add internship dates",
+      tools: ["Python", "Machine Learning", "TODO(Siva): add exact tools/frameworks"],
+      whatIShipped:
+        "TODO(Siva): add exact ML pipelines, models, or features shipped during FlyRank AI internship.",
+      impact: {
+        metric: "TODO(Siva): add real metric",
+        outcome: "TODO(Siva): add one-sentence measurable outcome from FlyRank AI.",
+      },
+      proofLink: undefined,
+      certificateNote: "TODO(Siva): add FlyRank AI certificate or project link",
+    },
+    {
+      id: "anmeda-systems",
+      company: "Anmeda Systems",
+      role: "Server Team Intern",
+      timeframe: "TODO(Siva): add internship dates",
+      tools: ["Backend / Server Systems", "TODO(Siva): add exact stack/tools"],
+      whatIShipped:
+        "TODO(Siva): add exact server/backend tasks, APIs, or reliability work shipped at Anmeda Systems.",
+      impact: {
+        metric: "TODO(Siva): add real metric",
+        outcome: "TODO(Siva): add one-sentence measurable outcome from Anmeda Systems.",
+      },
+      proofLink: undefined,
+      certificateNote: "TODO(Siva): add Anmeda Systems certificate or reference link",
+    },
+  ] satisfies InternshipItem[],
 
   education: [
     {

@@ -6,6 +6,7 @@ import { RoleFocusProvider } from "@/components/RoleFocusContext";
 import RoleFocusBar from "@/components/RoleFocusBar";
 import Skills from "@/components/Skills";
 import ProjectsSection from "@/components/ProjectsSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -30,6 +31,7 @@ export default function Home() {
           </RoleFocusProvider>
         </Suspense>
 
+        <ExperienceSection />
         <Education />
         <Contact />
       </main>

@@ -11,6 +11,7 @@ import {
   Sparkles,
   Mic,
   FileText,
+  TrendingUp,
 } from "lucide-react";
 import {
   portfolioData,
@@ -163,6 +164,17 @@ export default function ProjectsSection() {
                   <p className="mt-1 text-xs font-medium text-slate-400">
                     {project.subtitle}
                   </p>
+
+                  {/* Measurable Impact Line */}
+                  <div className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-950/15 px-3.5 py-2.5">
+                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-300">
+                      <TrendingUp className="h-3.5 w-3.5" />
+                      Impact: {project.impact.metric}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-300">
+                      {project.impact.outcome}
+                    </p>
+                  </div>
 
                   {/* Structured Case Study Fields */}
                   <dl className="mt-5 space-y-3 text-xs leading-relaxed">
