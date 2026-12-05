@@ -5,6 +5,13 @@ interface ChatMessage {
   content: string;
 }
 
+interface CsvSamplePayload {
+  fileName: string;
+  rowCount: number;
+  columnCount: number;
+  sampleRows: Array<Record<string, unknown>>;
+}
+
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_MODELS = [
   "llama-3.1-8b-instant",
@@ -43,12 +50,21 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { messages?: ChatMessage[] };
+  let body: { messages?: ChatMessage[]; csvSample?: CsvSamplePayload };
   try {
-    body = (await request.json()) as { messages?: ChatMessage[] };
+    body = (await request.json()) as {
+      messages?: ChatMessage[];
+      csvSample?: CsvSamplePayload;
+    };
   } catch {
     return Response.json({ error: "Invalid JSON request body." }, { status: 400 });
   }
+
+  const isCsvMode = Boolean(
+    body.csvSample &&
+      Array.isArray(body.csvSample.sampleRows) &&
+      body.csvSample.sampleRows.length > 0
+  );
 
   const incomingMessages = Array.isArray(body.messages) ? body.messages : [];
   const sanitizedMessages = incomingMessages
@@ -64,12 +80,29 @@ export async function POST(request: Request) {
       content: msg.content.trim().slice(0, 1000),
     }));
 
-  if (sanitizedMessages.length === 0) {
+  if (!isCsvMode && sanitizedMessages.length === 0) {
     return Response.json(
       { error: "Please provide a question to ask about Siva." },
       { status: 400 }
     );
   }
+
+  const requestMessages = isCsvMode
+    ? [
+        {
+          role: "system" as const,
+          content:
+            "You are a Data Analyst summarizing a 20-row CSV sample strictly from the provided JSON. Do not invent any rows or numbers outside the sample. Give 2-3 concise, plain-language observations.",
+        },
+        {
+          role: "user" as const,
+          content: `Summarize this CSV sample (${body.csvSample?.fileName}, ${body.csvSample?.rowCount} total rows, ${body.csvSample?.columnCount} columns):\n${JSON.stringify(body.csvSample?.sampleRows.slice(0, 20))}`,
+        },
+      ]
+    : [
+        { role: "system" as const, content: buildSystemPrompt() },
+        ...sanitizedMessages,
+      ];
 
   try {
     let lastErrorStatus = 502;
@@ -86,10 +119,7 @@ export async function POST(request: Request) {
           model,
           temperature: 0.2,
           max_tokens: 450,
-          messages: [
-            { role: "system", content: buildSystemPrompt() },
-            ...sanitizedMessages,
-          ],
+          messages: requestMessages,
         }),
       });
 

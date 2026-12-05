@@ -9,6 +9,7 @@ import ProjectsSection from "@/components/ProjectsSection";
 import JdMatcher from "@/components/JdMatcher";
 import ExperienceSection from "@/components/ExperienceSection";
 import AnalyticsLab from "@/components/AnalyticsLab";
+import CsvInsightsDemo from "@/components/CsvInsightsDemo";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -37,6 +38,7 @@ export default function Home() {
         <ExperienceSection />
         <Suspense fallback={null}>
           <AnalyticsLab />
+          <CsvInsightsDemo />
         </Suspense>
         <Education />
         <Contact />
