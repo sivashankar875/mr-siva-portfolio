@@ -130,7 +130,7 @@ export default function CommandPalette() {
         onSelect: () => {
           const link = document.createElement("a");
           link.href = portfolioData.brand.resumeUrl;
-          link.download = "G_Sivashankar_Resume.pdf";
+          link.download = "Resumemain.pdf";
           link.click();
           closePalette();
         },

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Globe,
   Sparkles,
+  Mic,
 } from "lucide-react";
 import {
   portfolioData,
@@ -223,6 +224,24 @@ export default function ProjectsSection() {
                     >
                       <GitBranch className="h-3.5 w-3.5" />
                       View Architecture
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new CustomEvent("open-chat-widget", {
+                            detail: {
+                              projectId: project.id,
+                              projectTitle: project.title,
+                            },
+                          })
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-purple-400/35 bg-purple-500/10 px-3.5 py-2 text-xs font-semibold text-purple-200 transition-all hover:border-purple-400/65 hover:bg-purple-500/20"
+                    >
+                      <Mic className="h-3.5 w-3.5 text-cyan-300" />
+                      Hear Siva Explain
                     </button>
 
                     {project.liveUrl ? (

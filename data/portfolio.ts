@@ -98,7 +98,7 @@ export const portfolioData = {
     goal: "GenAI Engineer",
     location: "India",
     availability: "Open to GenAI & Full Stack Internships / Entry-Level Roles",
-    resumeUrl: "/G_Sivashankar_Resume.pdf",
+    resumeUrl: "/Resumemain.pdf",
   },
 
   contact: {
@@ -823,9 +823,77 @@ export const portfolioData = {
     },
   ] satisfies MilestoneItem[],
 
+  mindsetAndPersona: {
+    introSpeech:
+      "Hi, I'm G Sivashankar, also known as Mr. Siva. I'm pursuing an Integrated M.Tech in Data Science at VIT Bhopal, and I'm focused on becoming a GenAI Engineer. I learn best by building end-to-end systems—from NEXUS, my RAG productivity assistant with ChromaDB and Groq, to CyberTech AI's 3D web experiences, BhoomiQ for farmers in Flutter, and DecodeLabs analytics dashboards. Feel free to explore my architecture breakdowns or ask my AI Twin anything!",
+    mindset:
+      "I'm a curious, practical problem-solver who learns by building end-to-end systems—turning complex AI, vector search, and data concepts into usable tools for real people.",
+    careerVision:
+      "As an Integrated M.Tech Data Science student at VIT Bhopal University, my goal is to grow as a GenAI Engineer who bridges machine learning research with production full-stack engineering.",
+    projectWalkthroughs: {
+      nexus: {
+        whyBuilt:
+          "I built NEXUS because students and developers waste too much time digging through scattered notes and PDFs when they just need a grounded answer.",
+        howItWorks:
+          "When you upload a file, Flask extracts and chunks the text, Sentence Transformers turns those chunks into dense embeddings, and ChromaDB indexes them. When you ask a question, I embed the query, pull the top matching chunks via similarity search, and send them to Groq LLM for a fast, grounded answer.",
+        challengesSolved:
+          "Tuning chunk size and overlap so retrieval stays accurate without blowing up prompt context, and keeping the Flask API fast enough for interactive Q&A.",
+        impact:
+          "It turns static study notes into a conversational assistant with sub-second retrieval and far fewer hallucinations.",
+        spokenScript:
+          "Let me walk you through NEXUS. I built it because digging through scattered PDFs and notes wastes a lot of time. In NEXUS, you upload documents to a Flask backend, I chunk the text and generate embeddings with Sentence Transformers, and store them in ChromaDB. When you ask a question, I run similarity search to grab the most relevant chunks and send them to Groq's LLM for a fast, grounded answer.",
+      },
+      "cybertech-ai": {
+        whyBuilt:
+          "I wanted to explore how modern AI startups present complex products online across different performance budgets—from immersive 3D WebGL to lightweight 2D.",
+        howItWorks:
+          "I built three separate editions: a 3D React Three Fiber experience with interactive WebGL lighting, a GSAP and Framer Motion 2D edition, and a clean glassmorphism landing page.",
+        challengesSolved:
+          "Balancing smooth 60fps animations and 3D canvas rendering with responsive layouts across mobile and desktop screens.",
+        impact:
+          "Demonstrated end-to-end frontend craft in TypeScript, React, Three.js, and motion choreography.",
+        spokenScript:
+          "CyberTech AI is my exploration of high-impact AI startup interfaces. I built three separate editions: an interactive 3D WebGL version using React Three Fiber, a choreographed 2D motion version with GSAP and Framer Motion, and a sleek glassmorphism landing page. The biggest challenge was keeping animations crisp at 60fps while staying responsive across devices.",
+      },
+      bhoomiq: {
+        whyBuilt:
+          "I built BhoomiQ, formerly Krishi Mitra, to give Indian farmers a simple, low-friction mobile app combining crop guidance with real-time local weather.",
+        howItWorks:
+          "The Flutter client starts with phone OTP onboarding, fetches live temperature, humidity, and rain forecasts from the Open-Meteo REST API, and pairs them with practical crop advisory modules.",
+        challengesSolved:
+          "Keeping the UI intuitive and lightweight on low-bandwidth connections while avoiding heavy paid weather API dependencies.",
+        impact:
+          "Streamlines weather checks and crop guidance into a fast, cross-platform mobile experience.",
+        spokenScript:
+          "BhoomiQ, formerly Krishi Mitra, is a cross-platform Flutter app I built for Indian farmers. It uses phone OTP login for simple onboarding, pulls live hyperlocal forecasts from the Open-Meteo API without heavy API overhead, and combines that weather data with practical crop guidance in just a few taps.",
+      },
+      "decodelabs-eda": {
+        whyBuilt:
+          "I completed the DecodeLabs Data Analytics projects to sharpen my core data hygiene and exploratory analysis skills on messy e-commerce transaction logs.",
+        howItWorks:
+          "I audited raw datasets for duplicates, nulls, and inconsistent dates, standardized schemas with derived columns, and built PivotTables and PivotCharts to surface revenue and seasonal trends.",
+        challengesSolved:
+          "Resolving inconsistent date formats and missing fields without distorting category-level aggregations.",
+        impact:
+          "Turned raw e-commerce spreadsheets into clear, decision-ready KPI dashboards.",
+        spokenScript:
+          "In DecodeLabs Data Analytics Projects 1 and 2, I tackled raw e-commerce transaction logs. I cleaned duplicate orders, missing values, and inconsistent dates in Excel, engineered derived segmentation columns, and built interactive PivotTables and PivotCharts to uncover top-performing categories and seasonal revenue trends.",
+      },
+    } as Record<
+      string,
+      {
+        whyBuilt: string;
+        howItWorks: string;
+        challengesSolved: string;
+        impact: string;
+        spokenScript: string;
+      }
+    >,
+  },
+
   chatbot: {
-    title: "Ask about Siva",
-    subtitle: "Powered by Groq (llama-3.1-8b-instant) • Grounded in portfolio data",
+    title: "Siva AI Twin",
+    subtitle: "First-person AI Twin • Grounded in Siva's portfolio",
     suggestedQuestions: [
       "Explain NEXUS RAG pipeline",
       "What is Siva's tech stack?",
