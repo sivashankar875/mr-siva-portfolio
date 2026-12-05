@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, Suspense } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FolderGit2,
@@ -9,6 +10,7 @@ import {
   Globe,
   Sparkles,
   Mic,
+  FileText,
 } from "lucide-react";
 import {
   portfolioData,
@@ -135,6 +137,11 @@ export default function ProjectsSection() {
                       {project.category}
                     </span>
                     <div className="flex items-center gap-2">
+                      {project.caseStudySlug && (
+                        <span className="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
+                          Case Study
+                        </span>
+                      )}
                       {isTopRoleMatch && (
                         <span className="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
                           Top {activeRole} Match
@@ -218,6 +225,16 @@ export default function ProjectsSection() {
 
                   {/* Action Links Footer */}
                   <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-800/80 pt-4">
+                    {project.caseStudySlug && (
+                      <Link
+                        href={`/projects/${project.caseStudySlug}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/40 transition-all hover:bg-emerald-500/25"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        Case Study
+                      </Link>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}

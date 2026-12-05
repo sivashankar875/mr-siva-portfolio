@@ -40,6 +40,7 @@ export interface ProjectItem {
   subtitle: string;
   category: ProjectCategory;
   featured?: boolean;
+  caseStudySlug?: string;
   problem: string;
   whatIBuilt: string;
   techStack: string[];
@@ -54,6 +55,26 @@ export interface ProjectItem {
   };
   liveUrl?: string;
   githubLinks: ProjectLink[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  role: string;
+  stack: string[];
+  timeframe: string;
+  problem: string;
+  dataSource: string;
+  cleaning: string;
+  methodSQLPython: string;
+  keyInsights: string[];
+  recommendation: string;
+  measurableResult: string;
+  links: {
+    repo: string;
+    demo?: string;
+  };
+  screenshots: string[];
 }
 
 export interface SkillCategory {
@@ -565,6 +586,7 @@ export const portfolioData = {
       subtitle: "Cross-Platform Flutter Agricultural Assistant for Indian Farmers",
       category: "Full Stack / Mobile",
       featured: true,
+      caseStudySlug: "bhoomiq",
       problem:
         "Indian farmers often lack a unified, accessible mobile experience that combines simple phone-based onboarding with actionable crop guidance and real-time local weather forecasts.",
       whatIBuilt:
@@ -661,7 +683,8 @@ export const portfolioData = {
       title: "DecodeLabs Data Analytics Projects 1 & 2",
       subtitle: "Data Cleaning, Preparation & E-Commerce Exploratory Data Analysis",
       category: "Data Analytics",
-      featured: false,
+      featured: true,
+      caseStudySlug: "decodelabs-eda",
       problem:
         "Raw e-commerce transaction logs contain missing values, duplicates, and inconsistent formatting that obscure revenue drivers, customer behavior, and category performance.",
       whatIBuilt:
@@ -770,7 +793,168 @@ export const portfolioData = {
         },
       ],
     },
+    {
+      id: "agri360",
+      title: "Agri360",
+      subtitle: "Agricultural Data & Crop Decision Analytics Platform",
+      category: "Data Analytics",
+      featured: true,
+      caseStudySlug: "agri360",
+      problem:
+        "TODO(Siva): add real problem statement from Agri360 repo/README — agricultural stakeholders need unified visibility into crop, weather, and yield variables.",
+      whatIBuilt:
+        "TODO(Siva): add exact Agri360 implementation summary from your repo/README.",
+      techStack: ["Python", "SQL", "Data Analytics", "Dashboarding"],
+      myRole:
+        "Data Analyst / Developer — TODO(Siva): specify exact role and deliverables in Agri360.",
+      result:
+        "TODO(Siva): add real metric and measurable outcome for Agri360.",
+      architectureSummary:
+        "Agricultural Dataset -> Cleaning & Feature Prep -> SQL/Python Analysis -> Interactive Insights",
+      architectureSteps: [
+        {
+          step: 1,
+          title: "Data Ingestion",
+          detail: "TODO(Siva): add exact data source and ingestion details for Agri360.",
+          tech: "Python / CSV / API",
+        },
+        {
+          step: 2,
+          title: "Cleaning & Normalization",
+          detail: "TODO(Siva): add exact cleaning steps performed in Agri360.",
+          tech: "Python / SQL",
+        },
+        {
+          step: 3,
+          title: "Analytical Modeling & Insights",
+          detail: "TODO(Siva): add SQL/Python analysis and dashboard outputs.",
+          tech: "SQL / Python",
+        },
+      ],
+      livePreview: {
+        title: "Agri360 Analytics Preview",
+        description: "TODO(Siva): replace with real Agri360 sample query/output.",
+        scenarios: [
+          {
+            id: "agri360-sample",
+            label: "Sample Crop Yield Query",
+            inputLabel: "SQL / Python Query (Placeholder)",
+            input: `SELECT region, crop_type, ROUND(AVG(yield_t_ha), 2) AS avg_yield
+FROM agri360_records
+GROUP BY region, crop_type
+ORDER BY avg_yield DESC;`,
+            outputLabel: "Analytical Summary",
+            output: `{
+  "note": "TODO(Siva): replace with real Agri360 output metrics"
+}`,
+            metrics: ["TODO(Siva): add real metric"],
+          },
+        ],
+      },
+      githubLinks: [
+        {
+          label: "GitHub Profile / Agri360",
+          url: "https://github.com/sivashankar875",
+        },
+      ],
+    },
   ] satisfies ProjectItem[],
+
+  caseStudies: [
+    {
+      slug: "agri360",
+      title: "Agri360 — Agricultural Data & Decision Analytics",
+      role: "Data Analyst & Builder (TODO(Siva): confirm exact role)",
+      stack: ["Python", "SQL", "Data Cleaning", "Exploratory Data Analysis"],
+      timeframe: "TODO(Siva): add timeframe (e.g., Month Year – Month Year)",
+      problem:
+        "TODO(Siva): add the specific problem statement from Agri360 — agricultural decision-makers lack structured visibility into crop performance, weather patterns, and resource allocation.",
+      dataSource:
+        "TODO(Siva): specify exact Agri360 dataset source, row count, and schema.",
+      cleaning:
+        "TODO(Siva): document exact cleaning steps (missing value treatment, deduplication, unit normalization, date parsing).",
+      methodSQLPython:
+        "TODO(Siva): add exact SQL queries (e.g., aggregations, window functions) and Python analysis methods used in Agri360.",
+      keyInsights: [
+        "TODO(Siva): add real Insight #1 from Agri360 analysis.",
+        "TODO(Siva): add real Insight #2 from Agri360 analysis.",
+        "TODO(Siva): add real Insight #3 from Agri360 analysis.",
+      ],
+      recommendation:
+        "TODO(Siva): add actionable business/farming recommendation derived from the Agri360 findings.",
+      measurableResult:
+        "TODO(Siva): add real metric (e.g., accuracy, time saved, or % improvement).",
+      links: {
+        repo: "https://github.com/sivashankar875",
+        demo: undefined,
+      },
+      screenshots: [],
+    },
+    {
+      slug: "bhoomiq",
+      title: "BhoomiQ (formerly Krishi Mitra) — Farmer Weather & Crop Analytics App",
+      role: "Mobile & Data Integration Developer",
+      stack: ["Flutter", "Dart", "Open-Meteo API", "REST", "OTP Auth"],
+      timeframe: "TODO(Siva): add timeframe (e.g., Month Year – Month Year)",
+      problem:
+        "Indian farmers often lack a unified, accessible mobile experience that combines simple phone-based onboarding with actionable crop guidance and real-time local weather forecasts.",
+      dataSource:
+        "Live hyperlocal weather parameters fetched via Open-Meteo REST API (temperature_2m, relative_humidity_2m, precipitation, daily max/rain probability) paired with structured crop advisory modules.",
+      cleaning:
+        "Normalized REST JSON weather payloads into typed Dart models, handling missing/null forecast fields and formatting units for farmer-readable mobile cards. TODO(Siva): add any additional validation or caching details from Krishi-Mitra repo.",
+      methodSQLPython:
+        "API-driven data retrieval and client-side transformation in Dart/Flutter (filtering current vs. daily forecast windows and mapping weather thresholds to crop guidance). TODO(Siva): add any backend/SQL details if used.",
+      keyInsights: [
+        "Open-Meteo enables zero-key, low-latency hyperlocal weather retrieval suitable for low-bandwidth rural mobile usage.",
+        "Combining OTP onboarding with weather + crop advisory reduces multi-app friction into a single workflow.",
+        "TODO(Siva): add a real usage or testing insight from Krishi Mitra.",
+      ],
+      recommendation:
+        "Pair hyperlocal 7-day precipitation probability alerts with stage-specific irrigation and spray windows to help farmers avoid weather-driven crop loss.",
+      measurableResult:
+        "TODO(Siva): add real metric (e.g., test users, response latency, or tap reduction verified in testing).",
+      links: {
+        repo: "https://github.com/sivashankar875/Krishi-Mitra",
+        demo: undefined,
+      },
+      screenshots: [],
+    },
+    {
+      slug: "decodelabs-eda",
+      title: "DecodeLabs Data Analytics Projects 1 & 2 — E-Commerce EDA",
+      role: "Data Analyst Intern",
+      stack: [
+        "Microsoft Excel",
+        "PivotTables",
+        "PivotCharts",
+        "Data Cleaning",
+        "E-Commerce EDA",
+      ],
+      timeframe: "TODO(Siva): add DecodeLabs internship timeframe",
+      problem:
+        "Raw e-commerce transaction logs contain missing values, duplicates, and inconsistent formatting that obscure revenue drivers, customer behavior, and category performance.",
+      dataSource:
+        "E-commerce transaction datasets from DecodeLabs Data Analytics Projects 1 & 2. TODO(Siva): add exact dataset name, row count, and column count.",
+      cleaning:
+        "Audited raw records for duplicate order IDs, null customer/product fields, and mixed date formats; standardized data types and engineered derived columns (Order_Month, Revenue_Bucket, Category_Group).",
+      methodSQLPython:
+        "Structured Excel formulas and multi-dimensional PivotTable aggregations slicing SUM(Revenue), COUNT(Order_ID), and AVG(Order_Value) across product categories and time periods, visualized with PivotCharts. TODO(Siva): add SQL/Python scripts if also used in Projects 1 & 2.",
+      keyInsights: [
+        "Identified top-performing product categories and seasonal order peaks through monthly PivotTable breakdowns.",
+        "Isolated data quality anomalies (duplicates and inconsistent date formats) that would otherwise skew revenue totals.",
+        "TODO(Siva): add 1–2 real numerical insights from your DecodeLabs PivotCharts (e.g., top category % share).",
+      ],
+      recommendation:
+        "Enforce schema validation at ingestion (unique order IDs, ISO date formats) and prioritize inventory/marketing spend on peak seasonal categories surfaced by the PivotChart dashboards.",
+      measurableResult:
+        "TODO(Siva): add real metric (e.g., number of records cleaned or % revenue concentration identified).",
+      links: {
+        repo: "https://github.com/sivashankar875/DecodeLabs-DataAnalytics-Project1",
+        demo: "https://github.com/sivashankar875/DecodeLabs-DataAnalytics-Project2",
+      },
+      screenshots: [],
+    },
+  ] satisfies CaseStudy[],
 
   education: [
     {
